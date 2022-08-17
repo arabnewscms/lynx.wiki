@@ -312,5 +312,38 @@ Because I don't depend on `Model::find($id)` [Api@first query](https://github.co
 I think this will expand the scope of the query, especially if you are asking for a specific value for a user
 
 # beforeDestroy & afterDestroy
+Don't worry, I've thought about the deletion process for you, whether before or after it
+
+So you have two methods that you can use to do anything, whether mail news, background orders, or conditions as well
+
+Let me give an example
+```
+/**
+ * you can do something in this method before delete record
+ * @param object $entity
+ * @return void
+ */
+public function beforeDestroy($entity):void {
+	if (!empty($entity->file)) {
+		\Storage::delete($entity->file);
+	}
+}
+```
+As usual, you can do anything, conditions, jobs and many things
+
+After deletion, this is an example
+```
+/**
+ * you can do something in this method after delete record
+ * @param object $entity
+ * @return void
+ */
+public function afterDestroy($entity):void {
+	// do something 
+	// $entity->file
+}
+```
+As before, you can do anything without being forced to return the data again to the method
+It's really genius 
 
 
