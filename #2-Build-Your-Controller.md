@@ -129,4 +129,6 @@ public function niceName():array{
 	];
 }
 ```
+I think you understand what you have to do now is to define the rules for the fields and put the names in the way that suits you
+
 
