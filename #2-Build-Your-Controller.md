@@ -29,14 +29,46 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class OurApiController extends Controller
+class TestController extends Controller
 {
-    //
+    public function index(){}
+    public function show(){}
+    public function update(){}
+    public function delete(){}
 }
 
 ```
+Well what if you just pass one thing that keeps you from filling all these methods
 
 Here is the idea that the lynx came up with 
+
+through `Lynx\Base\Api`
+```
+use Lynx\Base\Api;
+class TestController extends Api
+{
+     
+}
+```
+Note with me that we replaced the controller and re-inherited with  [Lynx\Base\Api](https://github.com/arabnewscms/lynx/blob/main/src/Base/Api.php)
+
+In less than a minute, you have complete control over your output without writing your methods
+
+`Route::apiResource('test',[TestController::class]);` Full CRUD But what about **RF** Restore , ForceDelete
+
+Well you can actually set this 
+
+Looking at this method, you will find that it is specific and ready for use in Route::class
+[Lynx\Base\Api@restore](https://github.com/arabnewscms/lynx/blob/main/src/Base/Api.php#L275)
+
+Example :- 
+```
+Route::post('test/restore/{id}',[TestApiController::class , 'restore']);
+```
+same situation with forceDelete  [Lynx\Base\Api@restore](https://github.com/arabnewscms/lynx/blob/main/src/Base/Api.php#L241)
+```
+Route::post('test/restore/{id}',[TestApiController::class , 'restore']);
+```
 
 
  
