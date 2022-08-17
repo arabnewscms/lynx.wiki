@@ -51,6 +51,7 @@ class TestApiController extends Api
 }
 ```
 Watch with me that we replaced the controller and re-inherited with  [Lynx\Base\Api](https://github.com/arabnewscms/lynx/blob/main/src/Base/Api.php)
+
 We also have a Guest viewing mode for core values. But we will explain it later with policies 
 
 In less than a minute, you have complete control over your output without writing your methods
