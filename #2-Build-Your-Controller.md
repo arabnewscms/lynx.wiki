@@ -50,7 +50,8 @@ class TestController extends Api
      
 }
 ```
-Note with me that we replaced the controller and re-inherited with  [Lynx\Base\Api](https://github.com/arabnewscms/lynx/blob/main/src/Base/Api.php)
+Watch with me that we replaced the controller and re-inherited with  [Lynx\Base\Api](https://github.com/arabnewscms/lynx/blob/main/src/Base/Api.php)
+We also have a Guest viewing mode for core values. But we will explain it later with policies 
 
 In less than a minute, you have complete control over your output without writing your methods
 
@@ -65,10 +66,9 @@ Example :-
 ```
 Route::post('test/restore/{id}',[TestApiController::class , 'restore']);
 ```
-same situation with forceDelete  [Lynx\Base\Api@restore](https://github.com/arabnewscms/lynx/blob/main/src/Base/Api.php#L241)
+same situation with forceDelete  [Lynx\Base\Api@forceDelete](https://github.com/arabnewscms/lynx/blob/main/src/Base/Api.php#L241)
 ```
-Route::post('test/restore/{id}',[TestApiController::class , 'restore']);
+Route::post('test/force/delete/{id}',[TestApiController::class , 'forceDelete']);
 ```
-
-
+You can write links as appropriate for you 
  
