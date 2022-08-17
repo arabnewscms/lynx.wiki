@@ -202,3 +202,13 @@ lynx()->uploadFile($request_name = 'file',$path="testFolder")
 
 [lynx()->uploadFile()]( https://github.com/arabnewscms/lynx/blob/dbf33d2cfcf864dcdde271c04823d16708c14703/src/Base/Traits/UploadFiles.php#L4)
 Lynx has a help function built into it several other functions, including the file upload function. All you have to tell it is the name of the parameter and the path you want to store the file in and it will return to you with the full path so that the path is stored inside the column in the table
+
+
+⚠️  Do not forget this condition, it is very important in the event that you set the rule for this field as sometimes|nullable
+
+In the event of the update, the value will return to null if you do not use the condition, so if the condition works during the update of the data, it will be the best solution for you
+```
+if (!empty($file)) {
+		$data['file'] = $file;
+	}
+```
