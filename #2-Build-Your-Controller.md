@@ -212,3 +212,31 @@ if (!empty($file)) {
     $data['file'] = $file;
     }
 ```
+
+# beforStore & afterStore
+Storing data in a table is undoubtedly elegantly decorated
+But what if you have in the form something you want to prepare before or after storage
+Or you want to modify a value from one of the previously entered parameters
+Or you have a relationship with other tables that you want to append data to this Model Like Morph Or OneToMany or ManyToMany or Attach 
+
+Well here's the point
+
+You can do something before adding and adding some other features using the . method
+
+Let me give you an example [Api@beforeStore](https://github.com/arabnewscms/lynx/blob/dbf33d2cfcf864dcdde271c04823d16708c14703/src/Base/Api.php#L124)
+
+```
+* this method use or append or change data before store
+* @return array
+*/
+public function beforeStore(array $data):array{
+	//$data['title'] = 'replace data';
+	return $data;
+}
+```
+Watch there is an array type variable that you prepared automatically to be able to modify the data before storing it, and before storage, you can put other functions as well, such as news mail or running something in the background or conditions and anything, however in the end you will be forced to return the array again
+
+
+
+
+
