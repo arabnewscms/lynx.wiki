@@ -42,12 +42,13 @@ Well what if you just pass one thing that keeps you from filling all these metho
 
 Here is the idea that the lynx came up with 
 
-through `Lynx\Base\Api`
+through `Lynx\Base\Api` and set only the Model::class in `protected $entity`
 ```
 use Lynx\Base\Api;
 class TestApiController extends Api
 {
-     
+     // Set your Model Here
+     protected $entity = \App\Models\Test::class;
 }
 ```
 Watch with me that we replaced the controller and re-inherited with  [Lynx\Base\Api](https://github.com/arabnewscms/lynx/blob/main/src/Base/Api.php)
@@ -88,4 +89,44 @@ title,desc,status,file
 
 We wanted to define rules for these fields, what should we do?
 
+see this example:- 
+
+```
+/**
+ * @param $id integer if you want to use in update rules
+ * @param string $type (store,update)
+ * @return array by (store,update) type using $type variable
+ */
+public function rules($type, int $id = null):array{
+
+	return $type == 'store'?
+             // store Rules
+             [
+		'title'  => 'required|string',
+		'desc'   => 'required|string',
+		'status' => 'required|string',
+		'file'   => 'required|file',
+	]:
+            // Update Rules
+            [
+		'title'  => 'required',
+		'desc'   => 'required',
+		'status' => 'required',
+		'file'   => 'sometimes|nullable|file',
+	];
+}
+
+/**
+ * this method can set your attribute names with validation rules
+ * @return array
+ */
+public static function niceName():array{
+	return [
+		'title'  => __('main.title'),
+		'status' => __('main.status'),
+		'desc'   => __('main.desc'),
+		'file'   => __('main.file'),
+	];
+}
+```
 
