@@ -290,3 +290,27 @@ You can reformulate it as you see fit
 Also the process of attaching, detaching, and other relationships with other tables or other functions
 You can also use separate and attach before the update also means that you have complete control, intelligent and arranged in order that helps you to do things 
 
+# beforeShow
+There is no doubt that data mining is an essential thing
+I know you're thinking about how to include relationships, make some extra queries, or fetch more data during output
+
+Let me give an example [Api@beforeShow](https://github.com/arabnewscms/lynx/blob/dbf33d2cfcf864dcdde271c04823d16708c14703/src/Base/Traits/Queryable.php#L46)
+```
+/**
+ * this method use or append data when Show data
+ * @return array
+ */
+public function beforeShow($entity):Object {
+ 	return $entity->where('title', '=', null);
+}
+```
+See here I actually fetched the data before the show with full enablement to add more queries, add relationships, prepare data, or even conditions or any other functions
+
+I think you will be impressed with what I show you
+
+Because I don't depend on `Model::find($id)` [Api@first query](https://github.com/arabnewscms/lynx/blob/dbf33d2cfcf864dcdde271c04823d16708c14703/src/Base/Api.php#L145)
+I think this will expand the scope of the query, especially if you are asking for a specific value for a user
+
+# beforeDestroy & afterDestroy
+
+
