@@ -59,6 +59,7 @@ In less than a minute, you have complete control over your output without writin
 `Route::apiResource('test',[TestApiController::class]);` Full CRUD But what about **RF** Restore , ForceDelete
 
 Well you can actually set this 
+# RF
 
 Looking at this method, you will find that it is specific and ready for use in Route::class
 [Lynx\Base\Api@restore](https://github.com/arabnewscms/lynx/blob/main/src/Base/Api.php#L275)
@@ -71,5 +72,20 @@ same situation with forceDelete  [Lynx\Base\Api@forceDelete](https://github.com/
 ```
 Route::delete('test/force/delete/{id}',[TestApiController::class , 'forceDelete']);
 ```
-You can write links as appropriate for you 
+You can custom this routes as appropriate for you 
  
+# Rules and Nice Name
+Well, all this in one situation without the need to add many methods and many instructions, but there are two things left for us if you want to put the rules of addition and modification and nice names
+
+
+It is known within the framework of Laravel that it is possible to specify or add FormRequest in store , update methods 
+
+But I have a slightly different view, is to shorten the code as much as possible
+
+Suppose we have the following fields in our database table
+
+title,desc,status,file
+
+We wanted to define rules for these fields, what should we do?
+
+
