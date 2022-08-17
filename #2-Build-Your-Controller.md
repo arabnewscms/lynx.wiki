@@ -209,6 +209,6 @@ Lynx has a help function built into it several other functions, including the fi
 In the event of the update, the value will return to null if you do not use the condition, so if the condition works during the update of the data, it will be the best solution for you
 ```
 if (!empty($file)) {
-		$data['file'] = $file;
-	}
+    $data['file'] = $file;
+    }
 ```
