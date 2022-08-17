@@ -346,4 +346,73 @@ public function afterDestroy($entity):void {
 As before, you can do anything without being forced to return the data again to the method
 It's really genius 
 
+# protected properties
 
+First of all, what I will offer will save a lot of suffering and employ your needs according to your desire
+
+These properties are very important
+
+Let's show them one by one
+
+//Set Your Model Or Entity If you are using nwidart module
+```
+protected $entity = \Modules\Test\Entities\Test::class ;
+```	
+OR with Laravel normal way
+```
+protected $entity = \App\Models\Test::class ;
+```
+
+add specify key policy or if not added. lynx it can generate automatic key
+```
+protected $policy_key = 'test';
+```
+
+throw the Policy Class Here And let lynx to do everything using nwidart module 
+```
+protected $policy = \Modules\Test\Policies\TestPolicy::class ;
+```
+OR with Laravel Policy
+```
+protected $policy = \App\Policies\TestPolicy::class ;
+```
+
+Change Your guard if you are using sanctum or other guard
+if you are not set lynx can use the default api guard or web
+```
+protected $guard = 'api';
+```
+
+You Can Show All Values in index by add new route with @indexAny `Route::post('test','ApiController@indexAny');
+`
+```
+protected $indexGuest = true;// this if user not logged-in
+```
+
+here you can show record id in store,update,delete data
+show or hide full json data when !
+```
+protected $FullJsonInStore   = false; // TRUE,FALSE
+protected $FullJsonInUpdate  = false; // TRUE,FALSE
+protected $FullJsonInDestroy = false; // TRUE,FALSE
+```
+
+Change paginate Status to use get method (paginate,get) in index,indexAny
+```
+protected $paginateIndex = true;
+```
+
+get Data withTrashed with restore and forceDelete methods
+
+```
+protected $withTrashed = true;
+```
+
+Define Custom Resources to index,indexAny to custom fields and columns
+```
+protected $resourcesJson = \Modules\Test\Transformers\TestResources::class ;
+```
+or By Laravel
+```
+protected $resourcesJson = \App\Http\Resources\TestResources::class ;
+``` 
