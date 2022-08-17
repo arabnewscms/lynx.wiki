@@ -55,7 +55,7 @@ We also have a Guest viewing mode for core values. But we will explain it later 
 
 In less than a minute, you have complete control over your output without writing your methods
 
-`Route::apiResource('test',[TestController::class]);` Full CRUD But what about **RF** Restore , ForceDelete
+`Route::apiResource('test',[TestApiController::class]);` Full CRUD But what about **RF** Restore , ForceDelete
 
 Well you can actually set this 
 
