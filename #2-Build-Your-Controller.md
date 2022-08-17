@@ -137,3 +137,49 @@ public function niceName():array{
 I think you understand what you have to do now is to define the rules for the fields and put the names in the way that suits you
 
 
+# Append Data 
+
+But there is something I need to tell you so that you don't get confused
+
+Every step you take in a quick build I try hard to make it smart and easy and see what comes with me in this step
+
+Do you remember the fields we talked about earlier?
+
+Among them is the field (file) 
+
+I think the moment has come that you will like it and be like magic
+
+This field is supposed to be uploaded and its path is stored in the same field
+
+For that purpose I have included great method that you can manually add some other fields to it without setting them in the rules
+
+According to this method,
+[Api@append](https://github.com/arabnewscms/lynx/blob/dbf33d2cfcf864dcdde271c04823d16708c14703/src/Base/Traits/Appendable.php#L13) 
+ it can include additional data, but please note that you specify the names of all fields
+
+```
+/**
+ * this method append data when store or update data
+ * @return array
+ */
+public function append():array{
+	$data = [
+	  'user_id' => auth()->user()->id,
+	];
+	$file = lynx()->uploadFile('file', 'test');
+	if (!empty($file)) {
+		$data['file'] = $file;
+	}
+	return $data;
+}
+```
+
+Watch with me We have added two fields (user_id,file), one of them is not mentioned previously (user_id) 
+
+We added it here in our matrix to add data that does not come with the parameters coming from the user end of the front end or the mobile application
+
+You can measure the rest of the upcoming operations in this way adding additional data with additional fields also excluded from the rules
+
+So if you do not add this field in $fillable in your Model Lynx will tell you that you must add this field, and the process of adding or updating will stop sometimes or all the time
+
+
