@@ -182,4 +182,17 @@ You can measure the rest of the upcoming operations in this way adding additiona
 
 So if you do not add this field in $fillable in your Model Lynx will tell you that you must add this field, and the process of adding or updating will stop sometimes or all the time
 
+Another example of something new to your eyes that you saw now
+```
+$file = lynx()->uploadFile('file', 'test');
+	if (!empty($file)) {
+		$data['file'] = $file;
+	}
+```
+ 
+```
+lynx()->uploadFile($request_name = 'file',$path="testFolder")
+```
 
+[lynx()->uploadFile()]( https://github.com/arabnewscms/lynx/blob/dbf33d2cfcf864dcdde271c04823d16708c14703/src/Base/Traits/UploadFiles.php#L4)
+Lynx has a help function built into it several other functions, including the file upload function. All you have to tell it is the name of the parameter and the path you want to store the file in and it will return to you with the full path so that the path is stored inside the column in the table
