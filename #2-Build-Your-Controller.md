@@ -68,7 +68,7 @@ Route::post('test/restore/{id}',[TestApiController::class , 'restore']);
 ```
 same situation with forceDelete  [Lynx\Base\Api@forceDelete](https://github.com/arabnewscms/lynx/blob/main/src/Base/Api.php#L241)
 ```
-Route::post('test/force/delete/{id}',[TestApiController::class , 'forceDelete']);
+Route::delete('test/force/delete/{id}',[TestApiController::class , 'forceDelete']);
 ```
 You can write links as appropriate for you 
  
