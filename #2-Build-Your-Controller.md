@@ -236,7 +236,21 @@ public function beforeStore(array $data):array{
 ```
 Watch there is an array type variable that you prepared automatically to be able to modify the data before storing it, and before storage, you can put other functions as well, such as news mail or running something in the background or conditions and anything, however in the end you will be forced to return the array again
 
+Let me give you an example [Api@afterStore](https://github.com/arabnewscms/lynx/blob/dbf33d2cfcf864dcdde271c04823d16708c14703/src/Base/Api.php#L127)
 
+```
+/**
+ * this method can use or append store data
+ * @return array
+ */
+public function afterStore($entity):void {
+	//dd($entity->id);
+}
+```
+But after saving the data here, the situation is completely different
+That is, you can use the stored data for anything else
+Or you send after the additional data such as attach,detach and much more 
 
+ 
 
 
