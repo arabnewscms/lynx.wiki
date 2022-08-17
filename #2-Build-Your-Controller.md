@@ -251,6 +251,42 @@ But after saving the data here, the situation is completely different
 That is, you can use the stored data for anything else
 Or you send after the additional data such as attach,detach and much more 
 
- 
+Also, you will not be forced to resend the stored data again, as you see that the method does not require any data return, it is only a footer to the post-save or it is the end point anyway
 
+# beforeUpdate & afterUpdate 
+
+Here is the same situation as the addition, but in the update there is another difference
+Let me give an example anyway
+```
+/**
+ * this method use or append or delete data beforeUpdate
+ * @return array
+ */
+public function beforeUpdate($entity):void {
+	if (!empty($data->file)) {
+		\Storage::delete($data->file);
+	}
+}
+```
+
+Watch with me this example of before updating the data. You can delete a file or make conditions or any other commands in the background without requiring you to return anything data to the method again, so the situation is different, but in a fundamentally a bit deep
+
+Well, what about if you want to change some data during the update?
+
+Use my wits here this time and tell you that you can do this process by method [Api@afterUpdate](https://github.com/arabnewscms/lynx/blob/dbf33d2cfcf864dcdde271c04823d16708c14703/src/Base/Api.php#L192)
+
+```
+/**
+ * this method use or append data after Update
+ * @return array
+ */
+public function afterUpdate($entity):void {
+	//dd($entity->id);
+}
+``` 
+ I think you are satisfied now! 
+
+You can reformulate it as you see fit
+Also the process of attaching, detaching, and other relationships with other tables or other functions
+You can also use separate and attach before the update also means that you have complete control, intelligent and arranged in order that helps you to do things 
 
