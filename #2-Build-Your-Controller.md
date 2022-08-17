@@ -92,6 +92,9 @@ We wanted to define rules for these fields, what should we do?
 see this example:- 
 
 ```
+class TestApiController extends Api {
+     // Set your Model Here
+     protected $entity = \App\Models\Test::class;
 /**
  * @param $id integer if you want to use in update rules
  * @param string $type (store,update)
@@ -127,6 +130,8 @@ public function niceName():array{
 		'desc'   => __('main.desc'),
 		'file'   => __('main.file'),
 	];
+}
+
 }
 ```
 I think you understand what you have to do now is to define the rules for the fields and put the names in the way that suits you
