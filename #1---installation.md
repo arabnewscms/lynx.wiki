@@ -1,5 +1,5 @@
 
-# installation 
+ installation 
 to install official version run this command
 ```
 $ composer require phpanonymous/lynx
