@@ -182,6 +182,12 @@ You can measure the rest of the upcoming operations in this way adding additiona
 
 So if you do not add this field in $fillable in your Model Lynx will tell you that you must add this field, and the process of adding or updating will stop sometimes or all the time
 
+# Lynx Helper
+There is a ready-made help function that is used in several places with complete comfort. Upload files and outputs with assigning data to them. [lynx helper function](https://github.com/arabnewscms/lynx/blob/dbf33d2cfcf864dcdde271c04823d16708c14703/src/init.php#L4)
+```
+lynx()
+```
+# uploadFile Method
 Another example of something new to your eyes that you saw now
 ```
 $file = lynx()->uploadFile('file', 'test');
