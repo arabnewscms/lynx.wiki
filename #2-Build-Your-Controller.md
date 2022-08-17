@@ -120,7 +120,7 @@ public function rules($type, int $id = null):array{
  * this method can set your attribute names with validation rules
  * @return array
  */
-public static function niceName():array{
+public function niceName():array{
 	return [
 		'title'  => __('main.title'),
 		'status' => __('main.status'),
