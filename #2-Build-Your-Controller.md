@@ -29,7 +29,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class TestController extends Controller
+class TestApiController extends Controller
 {
     public function index(){}
     public function show(){}
@@ -45,7 +45,7 @@ Here is the idea that the lynx came up with
 through `Lynx\Base\Api`
 ```
 use Lynx\Base\Api;
-class TestController extends Api
+class TestApiController extends Api
 {
      
 }
