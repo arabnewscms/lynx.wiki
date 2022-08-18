@@ -30,5 +30,5 @@ class TestResources extends JsonResource {
 Then you tell the lynx its path in the property
 
 ```
-protected $resourcesJson = \APP\HTTP\Resources\TestResources::class ;
+protected $resourcesJson = \APP\HTTP\Resources\TestResources::class;
 ```
