@@ -55,6 +55,24 @@ Watch with me that we replaced the controller and re-inherited with  [Lynx\Base\
 
 We also have a Guest viewing mode for core values. But we will explain it later with policies 
 
+
+# query 
+in index and guest mode if you need custom your api Use this method to append your query 
+
+example: 
+
+```
+	/**
+	 * can handel custom query when retrive data on index,indexGuest
+	 * @param $entity model
+	 * @return query by Model , Entity
+	 */
+	public function query($entity):Object {
+		 return $entity->where('id', 1)->withTrashed();
+ 	}
+``` 
+
+
 In less than a minute, you have complete control over your output without writing your methods
 
 `Route::apiResource('test',[TestApiController::class]);` Full CRUD But what about **RF** Restore , ForceDelete
