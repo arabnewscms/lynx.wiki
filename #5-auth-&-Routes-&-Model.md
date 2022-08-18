@@ -10,7 +10,7 @@ Route::middleware('auth:api')->delete('tests/force/delete/{id}', [TestApiControl
 Route::middleware('auth:api')->apiResource('tests', Api\TestApiController::class);
 ```
 
-Do not forget to use soft delete in the Model if you use the features of retrieval and forced deletion
+Do not forget to use soft delete in the Model if you use the features of restore and forced Delete
 ```
 namespace App\Models; // OR namespace Modules\Test\Entities; From nwidart/laravel-modules
 
