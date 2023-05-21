@@ -325,6 +325,23 @@ public function beforeShow($entity):Object {
  	return $entity->where('title', '=', null);
 }
 ```
+
+# afterShow
+There is no doubt that data mining is an essential thing
+I know you're thinking about how to include relationships or convert object to json resource with single, make some extra queries, or fetch more data during output
+
+Let me give an example [Api@afterShow](https://github.com/arabnewscms/lynx/blob/main/src/Base/Traits/Queryable.php#L54)
+```
+/**
+ * this method use or append data when Show data
+ * @return array
+ */
+public function afterShow($entity):Object {
+  return new YourSingleJsonResource($entity);
+}
+```
+
+
 See here I actually fetched the data before the show with full enablement to add more queries, add relationships, prepare data, or even conditions or any other functions
 
 I think you will be impressed with what I show you
