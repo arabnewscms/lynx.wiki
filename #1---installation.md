@@ -17,3 +17,8 @@ or choose from publish list
 ```
 php artisan vendor:publish
 ```
+
+you can use (https://github.com/spatie/laravel-query-builder)
+with this package to use high performance With Spatie QueryBuilder Nested DB Query builder in laravel 
+
+in the next step i explained you how can use it  
