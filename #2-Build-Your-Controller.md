@@ -454,7 +454,7 @@ or By Laravel
 ```
 protected $resourcesJson = \App\Http\Resources\TestResources::class ;
 ``` 
-
+# Spatie Query Builder Package
 once you add this property you can use Spatie QueryBuilder Package with all functionality 
 
 ```
