@@ -454,3 +454,12 @@ or By Laravel
 ```
 protected $resourcesJson = \App\Http\Resources\TestResources::class ;
 ``` 
+
+once you add this property you can use Spatie QueryBuilder Package with all functionality 
+
+```
+   protected $spatieQueryBuilder = true; // when change value to false you can use ORM Model 
+```
+
+you must be install laravel querybuilder package made by spatie 
+https://github.com/spatie/laravel-query-builder
